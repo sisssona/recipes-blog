@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Culinary Blog</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+<%- include("partials/header") %>
+
+    <div class="container">
+        <h1>My Culinary Blog</h1>
+        <a href="/new">Create new post</a>
+        <hr>
+
+        <% posts.forEach(post=> { %>
+            <div class="post">
+                <h2>
+                    <%= post.title %>
+                </h2>
+                <p>
+                    <%= post.content %>
+                </p>
+                <div class="actions">
+                    <a href="/edit/<%= post.id %>">Edit</a>
+                    <form action="/delete/<%= post.id %>" method="POST" style="display: inline;">
+                        <button type="submit">Delete</button>
+                    </form>
+
+                    <hr>
+                </div>
+            </div>
+            <%});%>
+            <% if (posts.length === 0) { %>
+  <p>No posts found 😢</p>
+<% } %>
+    </div>
+    <%- include("partials/footer") %>
+</body>
+
+</html>
